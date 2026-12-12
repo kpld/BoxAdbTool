@@ -8,6 +8,14 @@ A lightweight Android companion app written in **Kotlin + Jetpack Compose** for 
 - **Dual ADB engines:** bundled dual-architecture native `adb` binaries (`arm64-v8a` + `armeabi-v7a`) **and** pure-Kotlin [`dadb`](https://github.com/mobile-dev-inc/dadb) protocol client, switchable before connecting
 - **Real app labels:** a 2.8 KB helper DEX (`app_lister.dex`) executed via `app_process` on the target box to retrieve real localized application names in ~0.3s
 
+| Connection & Dual Engine | Live Logcat Workspace |
+| :---: | :---: |
+| <img src="screenshots/connect.jpg" width="260" alt="Connection and dual ADB engine" /> | <img src="screenshots/logcat.jpg" width="260" alt="Live logcat workspace" /> |
+
+| Shell Command Output (`df -h`) | App Manager & Uninstaller |
+| :---: | :---: |
+| <img src="screenshots/shell_cmd.jpg" width="260" alt="Shell command execution" /> | <img src="screenshots/uninstall.jpg" width="260" alt="Installed apps list and uninstall dialog" /> |
+
 ---
 
 ## 1. Dual ADB Engine Comparison

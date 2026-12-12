@@ -8,6 +8,14 @@
 - **双 ADB 引擎：** 同时集成 **双架构原生 `adb` 二进制（`arm64-v8a` + `armeabi-v7a`）** 与 **纯 Kotlin [`dadb`](https://github.com/mobile-dev-inc/dadb) 协议库**，连接前可一键切换
 - **真实应用名称：** 内置仅 2.8 KB 的 `app_lister.dex` 辅助程序，通过 `app_process` 在机顶盒本地约 0.3 秒拉取全部已安装应用的真实中文/英文名称
 
+| 连接与双引擎切换 | 实时 Logcat 工作区 |
+| :---: | :---: |
+| <img src="screenshots/connect.jpg" width="260" alt="连接与双引擎切换" /> | <img src="screenshots/logcat.jpg" width="260" alt="实时 Logcat 工作区" /> |
+
+| Shell 命令执行（`df -h`） | 应用列表与卸载弹窗 |
+| :---: | :---: |
+| <img src="screenshots/shell_cmd.jpg" width="260" alt="Shell 命令执行" /> | <img src="screenshots/uninstall.jpg" width="260" alt="应用列表与卸载弹窗" /> |
+
 ---
 
 ## 1. 双 ADB 引擎对比
