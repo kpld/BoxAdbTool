@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.box.adbtool.data.BuiltinCommands
+import com.box.adbtool.data.LogFilter
 import com.box.adbtool.ui.components.BuiltinCommandDialog
 import com.box.adbtool.ui.components.ConnectionBar
 import com.box.adbtool.ui.components.UninstallAppDialog
@@ -107,9 +108,7 @@ fun BoxAdbApp(viewModel: MainViewModel = viewModel()) {
     }
 
     val filteredLogs = remember(state.logs, state.logFilter) {
-        val filter = state.logFilter.trim()
-        if (filter.isEmpty()) state.logs
-        else state.logs.filter { it.contains(filter, ignoreCase = true) }
+        LogFilter.filter(state.logs, state.logFilter)
     }
 
     LaunchedEffect(filteredLogs.size, state.autoScroll) {

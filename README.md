@@ -1,5 +1,9 @@
 # BoxAdbTool — Android TV & Set-Top Box ADB Manager
 
+[![Android CI](https://github.com/kpld/BoxAdbTool/actions/workflows/android-ci.yml/badge.svg)](https://github.com/kpld/BoxAdbTool/actions/workflows/android-ci.yml)
+[![Release](https://img.shields.io/github/v/release/kpld/BoxAdbTool)](https://github.com/kpld/BoxAdbTool/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 English | [中文](README_CN.md)
 
 A lightweight Android companion app written in **Kotlin + Jetpack Compose** for managing LAN-connected Android TV / set-top boxes directly from a phone — without needing a PC. Connect over TCP/IP, stream live `logcat`, run shell commands, push and install local APKs, and inspect or uninstall installed apps by their real localized names.

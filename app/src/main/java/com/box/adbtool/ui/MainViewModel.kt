@@ -13,6 +13,7 @@ import com.box.adbtool.data.BuiltinCommands
 import com.box.adbtool.data.ConnectedDeviceInfo
 import com.box.adbtool.data.DeviceHistoryStore
 import com.box.adbtool.data.InstalledApp
+import com.box.adbtool.data.LogFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -373,13 +374,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun getFilteredLogsText(): String {
         val state = _uiState.value
-        val filter = state.logFilter.trim()
-        val lines = if (filter.isEmpty()) {
-            state.logs
-        } else {
-            state.logs.filter { it.contains(filter, ignoreCase = true) }
-        }
-        return lines.joinToString("\n")
+        return LogFilter.filter(state.logs, state.logFilter).joinToString("\n")
     }
 
     fun exportLogsToTxt() {
@@ -447,17 +442,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun appendLogsImmediate(newLines: List<String>) {
         _uiState.update { state ->
-            val combined = if (state.logs.size + newLines.size <= MAX_LOG_LINES) {
-                state.logs + newLines
-            } else {
-                val dropCount = (state.logs.size + newLines.size) - MAX_LOG_LINES
-                if (dropCount >= state.logs.size) {
-                    newLines.takeLast(MAX_LOG_LINES)
-                } else {
-                    state.logs.subList(dropCount, state.logs.size) + newLines
-                }
-            }
-            state.copy(logs = combined)
+            state.copy(
+                logs = LogFilter.appendWithLimit(state.logs, newLines, MAX_LOG_LINES)
+            )
         }
     }
 

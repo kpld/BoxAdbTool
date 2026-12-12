@@ -281,14 +281,14 @@ class AdbManager(context: Context) {
 
         fun parseAppListerOutput(raw: String): List<InstalledApp> {
             return raw.lineSequence()
-                .map { it.trim() }
+                .map { it.trimEnd('\r', '\n') }
                 .filter { it.startsWith("APP\t") }
                 .mapNotNull { line ->
                     val parts = line.split('\t', limit = 4)
-                    if (parts.size < 4) return@mapNotNull null
+                    if (parts.size < 3) return@mapNotNull null
                     val pkg = parts[1].trim()
                     val isSys = parts[2].trim() == "1"
-                    val label = parts[3].trim().ifEmpty { pkg }
+                    val label = parts.getOrNull(3)?.trim().orEmpty().ifEmpty { pkg }
                     if (pkg.isEmpty()) null else InstalledApp(pkg, label, isSys)
                 }
                 .distinctBy { it.packageName }

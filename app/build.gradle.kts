@@ -71,5 +71,7 @@ dependencies {
     // Pure Kotlin ADB client library (no adb binary or daemon required)
     implementation("dev.mobile:dadb:1.2.10")
 
+    testImplementation("junit:junit:4.13.2")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

@@ -1,5 +1,9 @@
 # BoxAdbTool — 安卓机顶盒手机端 ADB 管理助手
 
+[![Android CI](https://github.com/kpld/BoxAdbTool/actions/workflows/android-ci.yml/badge.svg)](https://github.com/kpld/BoxAdbTool/actions/workflows/android-ci.yml)
+[![Release](https://img.shields.io/github/v/release/kpld/BoxAdbTool)](https://github.com/kpld/BoxAdbTool/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [English](README.md) | 中文
 
 一款基于 **Kotlin + Jetpack Compose** 开发的手机端轻量级 ADB 管理工具，无需电脑，直接用手机通过局域网连接家里的安卓机顶盒 / Android TV。支持实时查看 `logcat` 日志、执行快捷或自定义 Shell 命令、将手机本地 APK 安装到机顶盒，以及按**真实中文应用名称**搜索和卸载机顶盒软件。

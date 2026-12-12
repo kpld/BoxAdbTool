@@ -153,7 +153,7 @@ object BuiltinCommands {
     fun normalizeShellCommand(rawInput: String): String {
         var cmd = rawInput.trim()
         if (cmd.startsWith("adb ", ignoreCase = true)) {
-            cmd = cmd.removePrefix("adb").trim()
+            cmd = cmd.substring(4).trim()
         }
         if (cmd.startsWith("-s ", ignoreCase = true)) {
             val parts = cmd.split(Regex("\\s+"), limit = 3)
