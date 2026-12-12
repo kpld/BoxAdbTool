@@ -11,7 +11,7 @@
 - **界面框架：** Jetpack Compose + Material 3（38 dp 紧凑单行跑马灯顶栏、连接后自动收起配置区的可滑动工作区、实时中英文界面切换）
 - **双 ADB 引擎：** 同时集成 **双架构原生 `adb` 二进制（`arm64-v8a` + `armeabi-v7a`）** 与 **纯 Kotlin [`dadb`](https://github.com/mobile-dev-inc/dadb) 协议库**，连接前可一键切换
 - **真实应用名称：** 内置仅 2.8 KB 的 `app_lister.dex` 辅助程序，通过 `app_process` 在机顶盒本地约 0.3 秒拉取全部已安装应用的真实中文/英文名称
-- **已验证真机：** 已在 **HK1 BOX S905X3（Amlogic S905X3，Android 9 / API 28）** 局域网 `IP:5555` 真机环境下完整验证（实时 `logcat`、Shell 命令、APK 推送安装、真实应用名卸载全部实测通过）
+- **已验证设备：** **HK1 BOX S905X3（Amlogic S905X3，Android 9 / API 28）** 真机验证通过（局域网 `IP:5555`、实时 `logcat`、Shell 命令、APK 推送安装、真实应用名卸载）
 - **直接下载试用：** 前往 **[GitHub Releases (v1.0.0)](https://github.com/kpld/BoxAdbTool/releases/latest)** 下载即装 APK，无需安装 Android Studio 编译
 
 | 连接与双引擎切换 | 实时 Logcat 工作区 |
