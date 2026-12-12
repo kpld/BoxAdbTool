@@ -111,15 +111,24 @@ BoxAdbTool/
 ### Prerequisites
 - **JDK 17**
 - **Android SDK** (Platform 35 / Build-Tools 34+)
-- **Gradle 8.13** (or open directly in Android Studio)
 
 ### Steps
 1. Create `local.properties` in the project root pointing to your Android SDK:
    ```properties
    sdk.dir=D\:\\Android\\AndroidSDK
    ```
-2. Build the Debug APK:
+2. Build the Debug APK using the included Gradle Wrapper (no global Gradle installation needed):
    ```bash
-   gradle assembleDebug
+   # macOS / Linux
+   ./gradlew assembleDebug
+
+   # Windows
+   gradlew.bat assembleDebug
    ```
 3. Install `app/build/outputs/apk/debug/app-debug.apk` on your Android phone, enter your set-top box's LAN IP (e.g. `192.168.0.159`), and tap **Connect**.
+
+---
+
+## 6. License
+
+This project is licensed under the [MIT License](LICENSE).

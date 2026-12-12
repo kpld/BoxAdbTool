@@ -111,15 +111,24 @@ BoxAdbTool/
 ### 环境要求
 - **JDK 17**
 - **Android SDK**（Platform 35 / Build-Tools 34+）
-- **Gradle 8.13**（或直接使用 Android Studio 打开）
 
 ### 构建步骤
 1. 在项目根目录创建 `local.properties`，填写本机 Android SDK 路径：
    ```properties
    sdk.dir=D\:\\Android\\AndroidSDK
    ```
-2. 执行编译：
+2. 使用项目自带的 Gradle Wrapper 一键编译（无需本机额外安装 Gradle）：
    ```bash
-   gradle assembleDebug
+   # macOS / Linux
+   ./gradlew assembleDebug
+
+   # Windows
+   gradlew.bat assembleDebug
    ```
 3. 将生成的 `app/build/outputs/apk/debug/app-debug.apk` 安装到手机，输入机顶盒局域网 IP（如 `192.168.0.159`）点击 **连接** 即可使用。
+
+---
+
+## 6. 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。
