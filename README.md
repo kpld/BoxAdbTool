@@ -7,6 +7,8 @@ A lightweight Android companion app written in **Kotlin + Jetpack Compose** for 
 - **UI framework:** Jetpack Compose + Material 3 (compact single-line marquee top bar, scrollable layout that collapses connection settings once connected, runtime Chinese / English UI switching)
 - **Dual ADB engines:** bundled dual-architecture native `adb` binaries (`arm64-v8a` + `armeabi-v7a`) **and** pure-Kotlin [`dadb`](https://github.com/mobile-dev-inc/dadb) protocol client, switchable before connecting
 - **Real app labels:** a 2.8 KB helper DEX (`app_lister.dex`) executed via `app_process` on the target box to retrieve real localized application names in ~0.3s
+- **Verified on real hardware:** tested on **HK1 BOX S905X3 (Amlogic S905X3, Android 9 / API 28)** over LAN ADB (`IP:5555`) — live `logcat`, shell commands, APK push/install, and real-name app uninstallation all verified end-to-end
+- **Download:** grab the ready-to-install APK from **[GitHub Releases (v1.0.0)](https://github.com/kpld/BoxAdbTool/releases/latest)** — no Android Studio required
 
 | Connection & Dual Engine | Live Logcat Workspace |
 | :---: | :---: |
