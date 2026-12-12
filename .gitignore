@@ -1,0 +1,23 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+remote-lister/out/
+captures/
+*.apk
+*.ap_
+*.aab
+*.dex
+!app/src/main/assets/app_lister.dex
+
+# Local config
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
